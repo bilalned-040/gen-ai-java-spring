@@ -6,10 +6,11 @@ spring:
     name: gen-ai-java-spring
   ai:
     openai:
-      api-key: ${OPENAI_API_KEY}
+      api-key: bilal-string    # ${OPENAI_API_KEY}
+      base-url: http://localhost:12434/engines/llama.cpp
       chat:
         options:
-          model: gpt-4o
+          model: ai/gemma3       # gpt-4o
     vertex:
       ai:
         gemini:
@@ -26,7 +27,13 @@ spring:
           model: Qwen/Qwen2.5-Coder-7B-Instruct
           max-new-tokens: 1024
           temperature: 0.7
-
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: mistral:7b # custom-mistral-model:latest
+          max-new-tokens: 512
+          temperature: 0.7
 logging:
   level:
     root: INFO
