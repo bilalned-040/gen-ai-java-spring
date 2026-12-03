@@ -11,10 +11,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class AIProviderConfig {
 
-    @Bean("openAIChatClient")
-    ChatClient openAIChatClient(OpenAiChatModel openAiChatModel) {
-        return ChatClient.builder(openAiChatModel).build();
-    }
+
 
     @Bean("vertexAIChatClient")
     ChatClient vertexAIChatClient(VertexAiGeminiChatModel vertexAiGeminiChatModel) {
